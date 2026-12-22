@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat the Lag • Hyperspace</title>
+<meta name="description" content="A 20-second SOL trading race against a copy of yourself that is one second late. Powered by MagicBlock's real-time oracle.">
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--base:#0a0c11;--panel:#13161e;--line:#2c303c;--text:#f5f6fa;--dim:#a1a7b9;--mint:#8bffc6;--purple:#b19aff;--hot:#ff98a2;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;background:var(--base);color:var(--text);font:15px/1.45 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1060px;margin:auto;padding:0 24px}header,.row,.brand,nav,footer,.title{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:72px;margin-bottom:20px;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:2px;font-size:13px;gap:9px}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--mint)}nav,footer,.dim,p{color:var(--dim)}nav,footer{font-size:13px}nav a{text-decoration:none}
+.title{align-items:end;margin-bottom:21px}h1{font-size:clamp(43px,6.2vw,77px);line-height:1;letter-spacing:-.071em;margin:0;font-weight:900}h1 em{color:var(--mint);font-style:normal}p{margin:9px 0 0}.tabs{display:flex;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:11px;gap:4px}
+button,input{font:inherit;border:0;border-radius:8px}button{background:#242835;color:white;font-weight:700;cursor:pointer;padding:13px 15px;transition:filter .15s,background .15s}
+button:hover:enabled{filter:brightness(1.13)}button:active:enabled{transform:translateY(1px)}button:disabled{opacity:.52;cursor:default}
+.tabs button{font-size:13px;white-space:nowrap;background:transparent;color:var(--dim);padding:10px 15px}.tabs [aria-pressed=true]{color:var(--text);background:#333846}
+.arena{display:grid;grid-template-columns: minmax(0,2.1fr) minmax(255px,1fr);gap:14px}
+.panel,dialog{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.panel{padding:21px 23px}.plot{display:flex;flex-direction:column}.eyebrow,.badge,.side,.time,small,code,.score,.source,.trade span{font:12px var(--mono);letter-spacing:.04em}
+.eyebrow,.source,small{color:var(--dim)}.eyebrow{font-weight:bold;letter-spacing:.09em}.mint{color:var(--mint)}.purple{color:var(--purple)}
+#price{font:600 clamp(22px,3vw,32px) var(--mono);letter-spacing:-.055em;line-height:1.55}.badge{display:flex;align-items:center;gap:8px;padding:7px 10px;color:#ffd69b;border:1px solid #524333;background:#29241f;border-radius:7px;font-size:11px}
+.badge:before{content:'';background:currentColor;width:7px;height:7px;border-radius:50%}.badge.live{color:var(--mint);background:#18312a;border-color:#285442}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0}.chart{position:relative;flex:1;min-height:235px;margin:6px -4px 8px}.source{font-size:11px;letter-spacing:0;overflow-wrap:anywhere;line-height:1.5}
+.rail{display:flex;flex-direction:column;gap:16px}.time{font-size:28px;letter-spacing:-1px;font-weight:bold}
+.track{height:4px;background:var(--line);border-radius:5px;margin-top:8px;overflow:hidden}#bar{height:100%;width:100%;background:var(--mint)}
+.desk{border-bottom:1px solid var(--line);padding-bottom:14px}.desk .row{justify-content:start;gap:9px}.desk b{font-size:16px}.side{color:var(--dim);font-size:11px;margin-left:auto}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mint);display:inline-block}.dot.g{background:var(--purple);border-radius:1px;transform:rotate(45deg)}
+.score{font-size:29px;font-weight:700;letter-spacing:-1px;display:block;margin:4px 0 1px}.edge{margin-top:auto}.edge strong{font:700 22px var(--mono);letter-spacing:-1px}
+#action{margin-top:14px;display:flex;gap:10px}#action button{flex:1;font-size:17px;padding:17px 10px;border-radius:11px}button.go{color:#0a2117;background:var(--mint)}button.down{color:#271017;background:var(--hot)}[hidden]{display:none!important}
+#note{margin-top:13px;min-height:23px;color:#d9dce6;text-align:center;font-size:14px}.trades{margin-top:20px}summary{cursor:pointer;color:var(--dim);font-size:14px;padding:9px 0}.trade{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:8px 0;border-top:1px solid var(--line)}
+footer{margin-top:24px;padding-top:18px;padding-bottom:24px;border-top:1px solid var(--line)}
+dialog{max-width:min(475px,94vw);padding:24px;overflow:auto;color:var(--text)}dialog::backdrop{background:#000a}h2{font-size:32px;letter-spacing:-.04em;margin:7px 0}dialog p{margin-bottom:18px}dialog button{width:100%;margin-top:6px}
+#prize{margin:16px 0;padding-top:15px;border-top:1px solid var(--line)}input{display:block;width:100%;background:#090b12;color:var(--text);padding:12px;margin:8px 0;border:1px solid var(--line)}code{display:block;overflow-wrap:anywhere;white-space:pre-wrap;letter-spacing:0;user-select:all;line-height:1.6}
+@media(max-width:720px){main,header,footer{padding-left:14px;padding-right:14px}header{height:54px;margin-bottom:15px}nav{font-size:12px;gap:10px}.brand{font-size:11px;gap:5px}.title{display:block;margin-bottom:12px}.title p{margin-top:6px;font-size:14px}.tabs{margin-top:13px}.tabs button{flex:1;padding:8px}.arena{display:flex;flex-direction:column;gap:10px}.panel{padding:14px}.chart{min-height:170px}.rail{display:grid;grid-template-columns:1fr 1fr;gap:10px}.timer,.edge{grid-column:span 2}.time{font-size:18px}.track{margin-top:4px}.desk{padding-bottom:7px}.desk .row{gap:6px}.desk b{font-size:14px}.score{font-size:22px}.edge strong{font-size:18px}small{font-size:10px;letter-spacing:0}#action{margin-top:10px}#action button{font-size:15px;padding:14px 5px}#note{font-size:13px}footer{font-size:11px}.trade span{font-size:10px}.trade{grid-template-columns: .9fr .95fr .8fr 1.15fr}}
+</style></head>
+<body>
+<header><div class="brand"><svg width="30" height="22" viewBox="0 0 30 22" fill="#8bffc6" aria-hidden="true"><path d="M0 21 9 1h5L5 21zM8 21l9-20h5l-9 20zM16 21l9-20h5l-9 20z"/></svg>HYPERSPACE</div><nav><a href="pitch.html">Watch demo ↗</a><a href="#rules" id="help">How to play</a></nav></header>
+<main>
+<div class="title"><div><h1>Beat the <em>Lag</em></h1><p>Trade 100 virtual SOL for 20 seconds. Your ghost copies each move one second later.</p></div>
+<div class="tabs"><button id="practice" aria-pressed="true">Practice</button><button id="live" aria-pressed="false">Live · MagicBlock</button></div></div>
+<section class="arena">
+<div class="panel plot">
+<div class="row"><div><div class="eyebrow">SOL / USD</div><div id="price">$142.5300</div></div><div class="badge" id="badge">SIMULATED</div></div>
+<div class="chart"><canvas id="chart" role="img" aria-label="SOL price with your trades in green and delayed trades in violet"></canvas></div>
+<div class="source" id="source">Practice · Synthetic prices</div>
+</div>
+<div class="panel rail">
+<div class="timer"><div class="row"><span class="eyebrow" id="phase">ROUND TIME</span><strong class="time" id="time">20.0s</strong></div><div class="track"><div id="bar"></div></div></div>
+<div class="desk"><div class="row"><i class="dot"></i><b>You</b><span id="sideA" class="side">FLAT</span></div><span id="you" class="score mint">$0.00</span><small>Current quote</small></div>
+<div class="desk"><div class="row"><i class="dot g"></i><b>Ghost</b><span id="sideB" class="side">FLAT</span></div><span id="ghost" class="score purple">$0.00</span><small id="delay">+1,000 ms simulated</small></div>
+<div class="edge row"><span class="eyebrow">YOUR LEAD</span><strong id="lead">$0.00</strong></div>
+</div></section>
+<div id="action"><button class="go" id="start">Start practice →</button><button class="go" data-s="1" hidden>↗ Long</button><button data-s="0" hidden>Close</button><button class="down" data-s="-1" hidden>↘ Short</button></div>
+<div id="note" role="status">Higher P&amp;L wins. A better price one second later can help the ghost.</div>
+<details class="trades" id="log"><summary id="fills">Trade log · 0 fills</summary><div id="history"></div></details>
+</main>
+<footer><span>100 SOL per position · Virtual balance</span><a href="https://docs.magicblock.gg/pages/tools/oracle/implementation" target="_blank" rel="noopener">MagicBlock oracle ↗</a></footer>
+<dialog id="rules"><div class="eyebrow mint">THE CHALLENGE</div><h2>Outrun your own trades.</h2><p>Go long if you expect SOL to rise, short if you expect a drop. Close to lock in your result. Switching sides closes the old position first.</p><p>Your ghost trades the same 100 virtual SOL at the quote available 1 second later. The delay is modeled. It can help or hurt.</p><p>You trade for 20 seconds. Any open position then closes, and the ghost gets its last second to catch up. The highest final profit wins, even if both players lost money.</p><p>Practice uses a synthetic price path. Live reads MagicBlock’s SOL/USD oracle. The game runs in your browser. No real trades or entry fees.</p><button class="go" id="got">Got it</button></dialog>
+<dialog id="result"><div class="eyebrow" id="round"></div><h2 id="verdict"></h2><p id="recap"></p><div class="source" id="record" hidden></div><div id="prize" hidden><b>Host award · Devnet only</b><p>A host can review this round and send a test USDC prize through MagicBlock Private Payments. Enter the winner’s public devnet address to prepare the host command.</p><input id="wallet" placeholder="Public address only" autocomplete="off" aria-label="Winner's public devnet address"><code id="cmd"></code></div>
+<button id="again" class="go">Play again</button><button id="review">Review trades</button></dialog>
+<script src="engine.js"></script><script src="feed.js"></script><script src="ui.js"></script>
+</body></html>
