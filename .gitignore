@@ -1,0 +1,8 @@
+node_modules/
+.env*
+*.pem
+*keypair*.json
+*host*.json
+*winner*.json
+id.json
+.DS_Store

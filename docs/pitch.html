@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beat the Lag · Pitch &amp; demo</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box}body{background:#0a0c11;color:#f5f6fa;font:16px/1.5 Arial,sans-serif;margin:0 auto;padding:32px 18px;max-width:920px}strong,em{color:#8bffc6;font-style:normal}small{font:bold 12px monospace;letter-spacing:2px;color:#8bffc6}h1{font-size:clamp(42px,8vw,72px);line-height:1;letter-spacing:-.06em;margin:15px 0 0}p{color:#b4bac8;margin:14px 0 18px}video{width:100%;display:block;border:1px solid #303340;border-radius:12px;background:black;aspect-ratio:16/9}nav{display:flex;gap:12px;margin:18px 0 24px}a{color:inherit}nav a{font-size:14px;display:inline-block;text-decoration:none;background:#242835;border-radius:9px;font-weight:bold;padding:11px 16px}nav a:first-child{color:#0a2117;background:#8bffc6}nav a:hover{filter:brightness(1.2)}
+.proof{margin:24px 0;padding:20px;border:1px solid #343a48;border-radius:12px;background:#13161e}.proof h2{margin:0;font-size:21px;letter-spacing:-.03em}.proof p{margin:8px 0 12px}.proof a{color:#8bffc6;text-underline-offset:4px}nav{flex-wrap:wrap}@media(max-width:520px){nav{gap:8px}nav a{font-size:13px;padding:10px}body{padding-top:20px}}
 </style></head>
 <body><small>HYPERSPACE &nbsp; / &nbsp; SOLANA BLITZ V11</small><h1>Beat the <em>Lag</em></h1>
 <p>What is a second worth? Trade virtual SOL for 20 seconds against your own delayed moves. Every round gives you a dollar answer.</p>
@@ -10,4 +12,8 @@
 <nav><a href="./?live=1">Play with live prices →</a><a href="./?demo=1">Replay practice</a></nav>
 <p><strong>Live mode.</strong> The browser reads Pyth Lazer SOL/USD updates from MagicBlock’s <a href="https://docs.magicblock.gg/pages/tools/oracle/implementation">Ephemeral Rollup</a>. A ghost copies each order one second later. The delay is a game rule and all positions are simulated. The video uses a fixed practice path.</p>
 <p><strong>Prize mode.</strong> The host can review a live round and send a test USDC award on Solana Devnet through <a href="https://docs.magicblock.gg/pages/ephemeral-spl-token/private-payments">MagicBlock Private Payments</a>. Scoring is local, with no automated settlement or entry fee.</p>
+<section class="proof"><h2>Proof of integration</h2>
+<p>In a live test, the player earned <strong>+$0.93</strong> and the ghost earned +$0.66. The same trade, one second apart, produced a $0.27 gap.</p>
+<p>The host reviewed the win and queued a private payment through MagicBlock’s eSPL program on Solana Devnet. We verified delivery of 1 test USDC separately. Both wallets were ours.</p>
+<a href="https://explorer.solana.com/tx/S2qUf2S1NRQiWovYB6yFZrGfgDCHAyPbi2g65etoNmcoRxyoqHnYyEvY7GGx3UUoHm8mBWq6uGt35gpX1dgonaQ?cluster=devnet">View the finalized transaction ↗</a> &nbsp; · &nbsp; <a href="https://github.com/hyperspace-zone/beat-the-lag#proof-of-integration">See the fills and source ↗</a></section>
 </body></html>
