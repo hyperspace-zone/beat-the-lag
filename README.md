@@ -1,6 +1,8 @@
 # Beat the Lag by Hyperspace
 
-[Play now](https://hyperspace-zone.github.io/beat-the-lag/) · [Live SOL/USD](https://hyperspace-zone.github.io/beat-the-lag/?live=1) · [Watch the pitch](https://hyperspace-zone.github.io/beat-the-lag/pitch.html) · [Replay a practice round](https://hyperspace-zone.github.io/beat-the-lag/?demo=1)
+[Play now](https://lag.hyperspace.zone/) · [Live SOL/USD](https://lag.hyperspace.zone/?live=1) · [Watch the pitch](https://lag.hyperspace.zone/pitch) · [Replay a practice round](https://lag.hyperspace.zone/?demo=1)
+
+The Solana Blitz V11 submission also runs on GitHub Pages. [Play the submitted game](https://hyperspace-zone.github.io/beat-the-lag/) or [watch the 27-second demo](https://hyperspace-zone.github.io/beat-the-lag/pitch.html).
 
 **Can you beat a copy of yourself that trades one second late?** Play a 20-second round on SOL/USD. Go long, short or flat. A ghost takes exactly the same decisions with a one-second delay. The score is your simulated profit minus the ghost’s. Being late sometimes helps.
 
@@ -42,4 +44,4 @@ For a reproducible demo, open the replay. Then try the live round and compare th
 
 The game needs no dependencies. Node 22+ runs the offline tests with `npm test`. For optional devnet payouts install the pinned dependencies with `npm ci --ignore-scripts` and follow [PAYOUT.md](PAYOUT.md). Keep all key files outside this project.
 
-Publish only the `docs` directory as the static site. GitHub Pages works with the main branch and `/docs` as its source. A static host can also serve that directory directly. Keep the tests and CLI in the repository so reviewers can inspect the integration.
+GitHub Pages publishes `/docs` from `main`. The independent site at `lag.hyperspace.zone` uses Cloudflare Workers Static Assets. When the game changes, upload the public HTML, JavaScript, SVG and MP4 files from `docs/` to the `beat-the-lag` Worker to keep both sites in sync. Keep the CLI, tests and wallet files out of the web root.
